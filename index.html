@@ -642,6 +642,16 @@
         font-size: 1.02rem;
       }
 
+      .about-help-heading {
+        margin: 1.75rem 0 0.35rem;
+        font-size: 1.35rem;
+        line-height: 1.25;
+      }
+
+      .about-intro {
+        margin: 0.75rem 0 0;
+      }
+
       .about-list {
         list-style: none;
         padding: 0;
@@ -927,9 +937,106 @@
         gap: var(--card-gap);
       }
 
+      .projects-carousel-viewport {
+        overflow: hidden;
+      }
+
+      .projects-track {
+        display: flex;
+        gap: var(--card-gap);
+        transition: transform 0.65s ease;
+        will-change: transform;
+      }
+
+      .projects-track .project-card {
+        flex: 0 0 calc((100% - 2 * var(--card-gap)) / 3);
+      }
+
+      .projects-carousel-controls {
+        display: flex;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      .projects-carousel-controls button {
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        background: var(--panel-strong);
+        color: var(--text);
+        font: inherit;
+        font-size: 1.4rem;
+        cursor: pointer;
+      }
+
+      .projects-carousel-controls button:hover {
+        background: var(--primary);
+      }
+
       .project-card {
         overflow: hidden;
         min-height: 310px;
+      }
+
+      .certification-card-link {
+        cursor: zoom-in;
+      }
+
+      .certificate-lightbox {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        overflow: visible;
+        background: transparent;
+      }
+
+      .certificate-lightbox::backdrop {
+        background: rgba(8, 8, 12, 0.88);
+        backdrop-filter: blur(6px);
+      }
+
+      .certificate-lightbox-image {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: min(90vw, 1100px);
+        max-height: 88vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 12px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      }
+
+      .certificate-lightbox-close {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 1;
+        width: 48px;
+        height: 48px;
+        border: 1px solid rgba(255, 243, 234, 0.35);
+        border-radius: 50%;
+        background: #231d20;
+        color: #fff3ea;
+        font: inherit;
+        font-size: 1.8rem;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      }
+
+      .certificate-lightbox-close:hover {
+        background: var(--primary);
       }
 
       .project-thumb {
@@ -942,6 +1049,25 @@
         color: rgba(255, 243, 234, 0.8);
         border-bottom: 1px solid var(--border);
         position: relative;
+      }
+
+      .project-thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .project-thumb .sok-project-image {
+        inset: auto;
+        top: 50%;
+        left: 50%;
+        width: 60%;
+        height: 60%;
+        transform: translate(-50%, -50%);
+        object-fit: contain;
+        filter: brightness(0) invert(1);
       }
 
       .project-thumb::before {
@@ -1079,6 +1205,10 @@
           grid-template-columns: 1fr;
         }
 
+        .about-list {
+          grid-template-columns: 1fr;
+        }
+
         .nav-links {
           display: none;
         }
@@ -1101,9 +1231,17 @@
           align-items: flex-start;
           flex-direction: column;
         }
+
+        .projects-track .project-card {
+          flex-basis: calc((100% - var(--card-gap)) / 2);
+        }
       }
 
       @media (max-width: 580px) {
+        .projects-track .project-card {
+          flex-basis: 100%;
+        }
+
         .nav-actions {
           display: none;
         }
@@ -1172,7 +1310,7 @@
         color: inherit;
         text-decoration: none;
         display: block;
-        width: fit-content;
+        width: 100%;
         max-width: 100%;
       }
 
@@ -1274,7 +1412,7 @@
               <span class="gradient-text">designs that matter.</span>
             </h1>
             <p class="lead">
-              Hey, I’m John — a web developer with more than 8 years of total experience in designing, and building websites, and landing page funnels.
+              Hey, I’m John! For the past 8+ years, I’ve been living at the intersection of good design and clean code. Think of me as the guy who takes big ideas, brand vibes, and intricate wireframes and turns them into fast, functional, and genuinely enjoyable websites.
             </p>
             <div class="hero-actions">
               <a
@@ -1343,19 +1481,20 @@
 
             <div class="about-grid">
               <div class="panel">
-                <p class="about-text reveal">
-                  I help brands and businesses turn ideas into websites that feel polished, practical, and easy to use. I like making things that look great without sacrificing speed, clarity, or performance.
+                <h3 class="about-help-heading">How I Can Help Your Team</h3>
+                <p class="about-text about-intro reveal">
+                  Bringing me onto a project means you get someone who speaks both “designer” and “developer”—so nothing gets lost in translation. Here is how I usually jump in and make life easier for the teams I work with:
                 </p>
                 <ul class="about-list reveal">
-                  <li>UI/UX-focused design</li>
-                  <li>Responsive layouts</li>
-                  <li>Accessible interfaces</li>
-                  <li>Modern front-end workflows</li>
+                  <li><strong>Bridging the Design-to-Code Gap:</strong> I’ll translate your wireframes into pixel-accurate, responsive web pages that look great on every screen—without giving your design team a headache.</li>
+                  <li><strong>Building Sites Your Team Can Edit:</strong> Using tools like WordPress (with ACF), Webflow, and custom Shopify sections, I build clean, intuitive back-ends so your marketing team can launch new pages and update content on the fly.</li>
+                  <li><strong>Turning Traffic into Leads &amp; Sales:</strong> A pretty site is great, but a site that converts is better. I set up engaging GoHighLevel funnels, and hook up your tracking (Google, TikTok, and third-party APIs) so you know exactly what’s working.</li>
+                  <li><strong>Speeding Things Up &amp; Cleaning Up Tech Debt:</strong> Slow site? Messy legacy platform? I handle smooth site migrations (with your SEO intact) and optimize code under the hood to keep bounce rates low and organic rankings climbing.</li>
+                  <li><strong>End-to-End Project Ownership:</strong> From initial brand identity and social graphics in Photoshop or Illustrator to DNS configuration and server launch, I can take a project from a rough sketch all the way across the finish line.</li>
                 </ul>
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -1444,45 +1583,57 @@
             </div>
           </div>
 
-          <div class="projects-grid">
+          <div class="projects-carousel-viewport">
+          <div class="projects-grid projects-track">
             <article class="project-card reveal">
-              <div class="project-thumb">01</div>
-              <!-- <div class="project-content">
-                <div class="project-tag">Brand Site</div>
-                <h3>Northstar Studio</h3>
-                <p>Luxury brand website focused on storytelling, conversion, and premium UX.</p>
-                <div class="project-links">
-                  <a href="#">Live Demo</a>
-                  <a href="#">Code</a>
-                </div>
-              </div> -->
-            </article>
-
-            <article class="project-card reveal">
-              <div class="project-thumb">02</div>
+              <div class="project-thumb"><img class="sok-project-image" src="assets\projects\client-1-sok.png" alt="Shetland Organisation for Knitters website" /></div>
               <div class="project-content">
-                <!-- <div class="project-tag">SaaS</div>
-                <h3>FlowPilot</h3>
-                <p>Product marketing website with clear positioning, dashboards, and growth hooks.</p>
-                <div class="project-links">
-                  <a href="#">Live Demo</a>
-                  <a href="#">Code</a>
-                </div> -->
+                <div class="project-tag">Nonprofit / Charity & Cultural Heritage Website</div>
+                <h3>SOK Shetland Organisation for Knitters</h3>
+                <p>Shetland's Organisation for Knitters (SOK) is a Scottish charity dedicated to preserving and passing down Shetland’s Fair Isle, lace, and machine knitting traditions through community workshops, educational talks, and heritage programs.</p>
               </div>
             </article>
 
             <article class="project-card reveal">
-              <div class="project-thumb">03</div>
+              <div class="project-thumb"><img class="sok-project-image" src="assets\projects\client-2-mmommy.webp" alt="Mindfullymommy website" /></div>
               <div class="project-content">
-                <!-- <div class="project-tag">Portfolio</div> -->
-                <!-- <h3>Brightlane</h3> -->
-                <p>work in progress...</p>
-                <!-- <div class="project-links">
-                  <a href="#">Live Demo</a>
-                  <a href="#">Code</a>
-                </div> -->
+                <div class="project-tag">Hybrid Blog / Editorial + E-commerce & Affiliate Hub</div>
+                <h3>Mindfullymommy</h3>
+                <p>Mindfullymommy is a parenting and nutrition blog offering real-food family recipes, motherhood guides, digital meal bundles, and wellness consultations to help moms raise healthy families.</p>
               </div>
             </article>
+
+            <article class="project-card reveal">
+              <div class="project-thumb"><img class="sok-project-image" src="assets\projects\client-3-vista.webp" alt="Vista Senior Living Management website" /></div>
+              <div class="project-content">
+                <div class="project-tag">Corporate / Brochure Website (Healthcare & Hospitality Lead Generation)</div>
+                <h3>Vista Senior Living Management</h3>
+                <p>Vista Senior Living Management provides assisted living and specialized memory care, combining 24/7 personalized support with chef-prepared dining and engaging daily activities.</p>
+              </div>
+            </article>
+            
+            <article class="project-card reveal">
+              <div class="project-thumb"><img class="sok-project-image" src="assets\projects\client-4-henn.webp" alt="Harper, Evans, Hilbrenner & Netemeyer website" /></div>
+              <div class="project-content">
+                <div class="project-tag">Harper, Evans, Hilbrenner & Netemeyer</div>
+                <h3>Corporate / Brochure Website (Multi-Practice Legal Lead Generation)</h3>
+                <p>Harper, Evans, Hilbrenner & Netemeyer is a Mid-Missouri law firm representing clients in personal injury, family law, criminal defense, and workers' compensation cases.</p>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <div class="project-thumb"><img class="sok-project-image" src="assets\projects\client-5-judylaw.webp" alt="Law Office of Conrad W. Judy III, LLC website" /></div>
+              <div class="project-content">
+                <div class="project-tag">Law Office of Conrad W. Judy III, LLC</div>
+                <h3>Corporate / Brochure Website (Local Service Lead Generation)</h3>
+                <p>This Maryland law firm represents clients in personal injury, medical malpractice, and civil litigation cases, offering free case evaluations backed by decades of courtroom experience.</p>
+              </div>
+            </article>
+          </div>
+          </div>
+          <div class="projects-carousel-controls" aria-label="Project carousel controls">
+            <button type="button" class="projects-carousel-prev" aria-label="Previous projects">‹</button>
+            <button type="button" class="projects-carousel-next" aria-label="Next projects">›</button>
           </div>
         </div>
       </section>
@@ -1497,12 +1648,8 @@
           </div>
 
           <div class="projects-grid">
-            <a
-              href="https://drive.google.com/file/d/1cgVsVgIAF0_0IchXxcdLhzD0U5BMVu1H/view?usp=sharing"
+            <article
               class="project-card certification-card-link reveal"
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="Open GoHighLevel Workshop certificate"
             >
               <div class="project-thumb certification-thumb">
                 <img
@@ -1516,23 +1663,39 @@
                 <h3>GoHighLevel Workshop</h3>
                 <p>Excelerate Digital Marketing</p>
               </div>
-            </a>
-
-            <article class="project-card reveal">
-              <div class="project-thumb">02</div>
+            </article>
+            
+            <article
+              class="project-card certification-card-link reveal"
+            >
+              <div class="project-thumb certification-thumb">
+                <img
+                  src="https://placehold.co/600x400?text=Certificate"
+                  alt="GoHighLevel Workshop certificate"
+                  onerror="this.onerror=null;this.src='assets/Cert-GHL.png';"
+                />
+              </div>
               <div class="project-content">
-                <div class="project-tag">...</div>
+                <div class="project-tag">Certificate of Participation</div>
                 <h3>...</h3>
-                <p>Issued by: ...</p>
+                <p>...</p>
               </div>
             </article>
-
-            <article class="project-card reveal">
-              <div class="project-thumb">03</div>
+            
+            <article
+              class="project-card certification-card-link reveal"
+            >
+              <div class="project-thumb certification-thumb">
+                <img
+                  src="https://placehold.co/600x400?text=Certificate"
+                  alt="GoHighLevel Workshop certificate"
+                  onerror="this.onerror=null;this.src='assets/Cert-GHL.png';"
+                />
+              </div>
               <div class="project-content">
-                <div class="project-tag">...</div>
+                <div class="project-tag">Certificate of Participation</div>
                 <h3>...</h3>
-                <p>Issued by: ...</p>
+                <p>...</p>
               </div>
             </article>
           </div>
@@ -1558,16 +1721,12 @@
               </svg>
             </div>
             <div class="contact-item">
-              <span class="contact-label">Phone</span>
+              <span class="contact-label">Phone / Viber / WhatsApp</span>
               <strong><a href="tel:+639564124332">+63 956 412 4332</a></strong>
             </div>
             <div class="contact-item">
-              <span class="contact-label">Viber / WhatsApp</span>
-              <strong>Same number: +63 956 412 4332</strong>
-            </div>
-            <div class="contact-item">
               <span class="contact-label">Location</span>
-              <strong>Remote</strong>
+              <strong>Remote, Philippines</strong>
             </div>
           </div>
         </div>
@@ -1590,12 +1749,74 @@
       </a>
     </div>
 
+    <dialog class="certificate-lightbox" aria-label="Enlarged certificate image">
+      <button class="certificate-lightbox-close" type="button" aria-label="Close image">×</button>
+      <img class="certificate-lightbox-image" alt="" />
+    </dialog>
+
     <script>
       document.addEventListener('DOMContentLoaded', () => {
         const yearElement = document.querySelector('[data-year]');
 
         if (yearElement) {
           yearElement.textContent = new Date().getFullYear();
+        }
+
+        const projectsSection = document.querySelector('#projects');
+        const projectsTrack = projectsSection?.querySelector('.projects-track');
+        const projectCards = projectsTrack?.querySelectorAll('.project-card');
+        const previousProject = projectsSection?.querySelector('.projects-carousel-prev');
+        const nextProject = projectsSection?.querySelector('.projects-carousel-next');
+
+        if (projectsSection && projectsTrack && projectCards?.length) {
+          let currentProject = 0;
+          let projectTimer;
+          const visibleCards = () => window.innerWidth <= 580 ? 1 : window.innerWidth <= 860 ? 2 : 3;
+          const showProject = (index) => {
+            const lastStart = Math.max(0, projectCards.length - visibleCards());
+            currentProject = (index > lastStart ? 0 : index < 0 ? lastStart : index);
+            const cardStep = projectCards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(projectsTrack).columnGap);
+            projectsTrack.style.transform = `translateX(-${currentProject * cardStep}px)`;
+          };
+          const stopProjectTimer = () => window.clearInterval(projectTimer);
+          const startProjectTimer = () => {
+            stopProjectTimer();
+            projectTimer = window.setInterval(() => showProject(currentProject + 1), 3000);
+          };
+
+          previousProject?.addEventListener('click', () => {
+            showProject(currentProject - 1);
+            startProjectTimer();
+          });
+          nextProject?.addEventListener('click', () => {
+            showProject(currentProject + 1);
+            startProjectTimer();
+          });
+          projectsSection.addEventListener('mouseenter', stopProjectTimer);
+          projectsSection.addEventListener('mouseleave', startProjectTimer);
+          window.addEventListener('resize', () => showProject(currentProject));
+          startProjectTimer();
+        }
+
+        const certificateLink = document.querySelector('.certification-card-link');
+        const certificateLightbox = document.querySelector('.certificate-lightbox');
+        const certificateImage = certificateLightbox?.querySelector('.certificate-lightbox-image');
+        const closeCertificateLightbox = certificateLightbox?.querySelector('.certificate-lightbox-close');
+
+        if (certificateLink && certificateLightbox && certificateImage && closeCertificateLightbox) {
+          const cardImage = certificateLink.querySelector('img');
+
+          certificateLink.addEventListener('click', (event) => {
+            event.preventDefault();
+            certificateImage.src = cardImage.currentSrc || cardImage.src;
+            certificateImage.alt = cardImage.alt;
+            certificateLightbox.showModal();
+          });
+
+          closeCertificateLightbox.addEventListener('click', () => certificateLightbox.close());
+          certificateLightbox.addEventListener('click', (event) => {
+            if (event.target === certificateLightbox) certificateLightbox.close();
+          });
         }
 
         const header = document.querySelector('header');
